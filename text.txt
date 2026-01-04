@@ -1,0 +1,15 @@
+local P=game:GetService("Players")local L=P.LocalPlayer;local G=Instance.new("ScreenGui",game.CoreGui)G.Name="ScriptHub";local F=Instance.new("Frame",G)F.Size=UDim2.new(0,300,0,250)F.Position=UDim2.new(0.5,-150,0.5,-125)F.BackgroundColor3=Color3.fromRGB(30,30,30)F.BorderSizePixel=0 F.Active=true F.Draggable=true
+local T=Instance.new("TextLabel",F)T.Size=UDim2.new(1,0,0,35)T.Position=UDim2.new(0,0,0,0)T.BackgroundColor3=Color3.fromRGB(20,20,20)T.Text="Script Hub" T.TextColor3=Color3.new(1,1,1) T.Font=Enum.Font.GothamBold T.TextSize=20 T.BorderSizePixel=0
+local CB=Instance.new("TextButton",F)CB.Size=UDim2.new(0,30,0,30)CB.Position=UDim2.new(1,-35,0,2)CB.Text="X" CB.TextColor3=Color3.new(1,0,0) CB.BackgroundColor3=Color3.fromRGB(50,50,50) CB.Font=Enum.Font.GothamBold CB.TextSize=18 CB.BorderSizePixel=0 CB.MouseButton1Click:Connect(function()G:Destroy()end)
+local MB=Instance.new("TextButton",F)MB.Size=UDim2.new(0,30,0,30)MB.Position=UDim2.new(1,-70,0,2)MB.Text="_" MB.TextColor3=Color3.new(1,1,1) MB.BackgroundColor3=Color3.fromRGB(50,50,50) MB.Font=Enum.Font.GothamBold MB.TextSize=18 MB.BorderSizePixel=0
+local CV=true MB.MouseButton1Click:Connect(function() CV=not CV for _,v in pairs(F:GetChildren())do if v~=T and v~=CB and v~=MB then v.Visible=CV end end end)
+local DD=Instance.new("TextButton",F)DD.Size=UDim2.new(1,-20,0,40)DD.Position=UDim2.new(0,10,0,50)DD.Text="Select Player" DD.BackgroundColor3=Color3.fromRGB(50,50,50) DD.TextColor3=Color3.new(1,1,1)
+local LF=Instance.new("Frame",F)LF.Size=UDim2.new(1,-20,0,100)LF.Position=UDim2.new(0,10,0,95)LF.BackgroundColor3=Color3.fromRGB(40,40,40) LF.Visible=false LF.BorderSizePixel=0
+local LAY=Instance.new("UIListLayout",LF)LAY.Padding=UDim.new(0,5)
+local EX=Instance.new("TextButton",F)EX.Size=UDim2.new(1,-20,0,40)EX.Position=UDim2.new(0,10,1,-50)EX.Text="ROCKET + JAIL + BALLOON" EX.BackgroundColor3=Color3.fromRGB(150,50,50) EX.TextColor3=Color3.new(1,1,1)
+local SP
+local function R()for _,v in pairs(LF:GetChildren())do if v:IsA("TextButton")then v:Destroy()end end for _,pl in pairs(P:GetPlayers())do if pl~=L then local B=Instance.new("TextButton",LF) B.Size=UDim2.new(1,0,0,25) B.Text=pl.Name B.BackgroundColor3=Color3.fromRGB(60,60,60) B.TextColor3=Color3.new(1,1,1) B.MouseButton1Click:Connect(function() SP=pl.Name DD.Text="Selected: "..pl.Name LF.Visible=false end)end end end
+R() P.PlayerAdded:Connect(R) P.PlayerRemoving:Connect(R)
+DD.MouseButton1Click:Connect(function() LF.Visible=not LF.Visible end)
+local function CMD(c)game:GetService("ReplicatedStorage").DefaultChatSystemChatEvents.SayMessageRequest:FireServer(c,"All")end
+EX.MouseButton1Click:Connect(function() if SP then CMD(":rocket "..SP) CMD(":jail "..SP) CMD(":balloon "..SP) end end)
